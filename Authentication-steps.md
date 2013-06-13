@@ -7,13 +7,17 @@ We need to ask a temporary oauth token from Magento to initiate the authenticati
 
 The request needs to contain an authorization header like
 
-`Authorization: OAuth oauth_callback="http%3A%2F%2Flocalhost%3A8888",oauth_consumer_key="YOUR-CONSUMER-KEY",oauth_nonce="t02auly6elcuthly",oauth_signature="7FMe1UducbDUgCJWQY4Avv3g3f4%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098086",oauth_version="1.0"`
+````
+Authorization: OAuth oauth_callback="http%3A%2F%2Flocalhost%3A8888",oauth_consumer_key="YOUR-CONSUMER-KEY",oauth_nonce="t02auly6elcuthly",oauth_signature="7FMe1UducbDUgCJWQY4Avv3g3f4%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098086",oauth_version="1.0"
+````
 
 The oauth callback won't be used but we specify a value anyway (http://localhost:8888)
 
 The content from the response will contain a temporary oauth token and secret:
 
-`oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_token_secret=ugl1ywwbbk9btn1nnaamp2g4wesgyvpa&oauth_callback_confirmed=true`
+````
+oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_token_secret=ugl1ywwbbk9btn1nnaamp2g4wesgyvpa&oauth_callback_confirmed=true
+````
 
 ### Step 2
 
@@ -57,7 +61,9 @@ We need to post the credentials from the admin user to the url from the previous
 
 In the content of the request are the form fields:
 
-`form_key=Xz0zMbgeL2hZaGep&login%5busername%5d=Admin&login%5bpassword%5d=ZujIDGRTinyO05uEJ1Pg&oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g`
+````
+form_key=Xz0zMbgeL2hZaGep&login%5busername%5d=Admin&login%5bpassword%5d=ZujIDGRTinyO05uEJ1Pg&oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g
+````
 
 The response will not contain any content, but in the headers it will contain a location header that has the url for the post feedback.
 
@@ -127,7 +133,9 @@ The next step is to confirm the authorization of the application.
 
 this will return a response without content. In the response headers there's a location header that contains the postback url. A parameter from that url is the oauthverifier that we need.
 
-`Location: http://localhost:8888?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_verifier=bdsoe8u0eq14bk37vunzl7x7aw87udk8`
+````
+Location: http://localhost:8888?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_verifier=bdsoe8u0eq14bk37vunzl7x7aw87udk8
+````
 
 ### Step 6
 
@@ -137,8 +145,12 @@ With the oauth verifier we can now request an access token.
 
 Authorization header of request: 
 
-`Authorization: OAuth oauth_consumer_key="YOUR-CONSUMER-KEY",oauth_nonce="icmouqpvyi9m5gzt",oauth_signature="QQlNjqd26UiMR1voqkfxdwpuK14%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098102",oauth_token="js49aqtpm41dna4ocrsz1n6xfg2yfj1g",oauth_verifier="bdsoe8u0eq14bk37vunzl7x7aw87udk8",oauth_version="1.0"`
+````
+Authorization: OAuth oauth_consumer_key="YOUR-CONSUMER-KEY",oauth_nonce="icmouqpvyi9m5gzt",oauth_signature="QQlNjqd26UiMR1voqkfxdwpuK14%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098102",oauth_token="js49aqtpm41dna4ocrsz1n6xfg2yfj1g",oauth_verifier="bdsoe8u0eq14bk37vunzl7x7aw87udk8",oauth_version="1.0"
+````
 
 This will return an access token and corresponding secret.
 
-`oauth_token=9jtjlsajmgzchhdtsqqnawo058611t7j&oauth_token_secret=hxy8yjyueo6uzs99zsvjjm32q9zcj57w`
+````
+oauth_token=9jtjlsajmgzchhdtsqqnawo058611t7j&oauth_token_secret=hxy8yjyueo6uzs99zsvjjm32q9zcj57w
+````
