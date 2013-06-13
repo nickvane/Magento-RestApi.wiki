@@ -1,4 +1,4 @@
-The client simulates the oauth authentication by acting as a user by getting and posting forms and retrieving values from the responses. There are a couple of steps in the authentication process which will be explained here in detail. If you're having trouble authenticating with the client to Magento you should use [Fiddler](http://fiddler2.com/) to investigate the traffic and see if it matches with the steps below.
+The client simulates the oauth authentication by acting as a user by getting and posting forms and retrieving values from the responses. There are a couple of steps in the authentication process which are explained here in detail. If you're having trouble authenticating with the client to Magento you should use [Fiddler](http://fiddler2.com/) to investigate the traffic and see if it matches with the steps below.
 
 # Step 1
 We need to ask a temporary oauth token from Magento to initiate the authentication process. 
