@@ -1,6 +1,6 @@
 The client simulates the oauth authentication by acting as a user by getting and posting forms and retrieving values from the responses. There are a couple of steps in the authentication process which are explained here in detail. If you're having trouble authenticating with the client to Magento you should use [Fiddler](http://fiddler2.com/) to investigate the traffic and see if it matches with the steps below.
 
-# Step 1
+## Step 1
 We need to ask a temporary oauth token from Magento to initiate the authentication process. 
 
 `POST /oauth/initiate`
@@ -15,7 +15,7 @@ The content from the response will contain a temporary oauth token and secret:
 
 `oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_token_secret=ugl1ywwbbk9btn1nnaamp2g4wesgyvpa&oauth_callback_confirmed=true`
 
-# Step 2
+## Step 2
 
 With the temporary token we start the authentication process.
 Because we are authenticating as an administrator we need to go to the admin login page.
@@ -49,7 +49,7 @@ This will return a html page with a form to log in the admin user.
 
 From that html page the url in the action attribute from the form is retrieved.
 
-# Step 3
+## Step 3
 
 We need to post the credentials from the admin user to the url from the previous step.
 
@@ -61,7 +61,7 @@ In the content of the request are the form fields:
 
 The response will not contain any content, but in the headers it will contain a location header that has the url for the post feedback.
 
-# Step 4
+## Step 4
 
 Get the feedback from the credentials post.
 
@@ -119,7 +119,7 @@ If the login did not succeed it will contain:
 
 In the code there's a check if the 'oauth_authorize_confirm' form does not exist or if the text 'Invalid User Name or Password' is found.
 
-# Step 5
+## Step 5
 
 The next step is to confirm the authorization of the application. 
 
@@ -129,7 +129,7 @@ this will return a response without content. In the response headers there's a l
 
 `Location: http://localhost:8888?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_verifier=bdsoe8u0eq14bk37vunzl7x7aw87udk8`
 
-# Step 6
+## Step 6
 
 With the oauth verifier we can now request an access token.
 
