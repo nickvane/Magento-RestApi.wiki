@@ -121,22 +121,24 @@ In the code there's a check if the 'oauth_authorize_confirm' form does not exist
 
 # Step 5
 
-The next step is to confirm the authorization of the application.
+The next step is to confirm the authorization of the application. 
 
 `GET /index.php/myadmin/oauth_authorize/confirm/?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g`
 
-this will return a response without content. In the response headers there's a location header that contains the postback url. The parameter from that url is the oauthverifier.
+this will return a response without content. In the response headers there's a location header that contains the postback url. A parameter from that url is the oauthverifier that we need.
 
-`Location: http://localhost:8888?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_verifier=q14bk37vunbdsoe8u0ezl7x7aw87udk8`
+`Location: http://localhost:8888?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_verifier=bdsoe8u0eq14bk37vunzl7x7aw87udk8`
 
 # Step 6
+
+With the oauth verifier we can now request an access token.
 
 `POST /oauth/token`
 
 Authorization header of request: 
 
-`Authorization: OAuth oauth_consumer_key="lqdq7pruqm4r6kl9se10c998babeyyjn",oauth_nonce="icmouqpvyi9m5gzt",oauth_signature="QQlNjqd26UiMR1voqkfxdwpuK14%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098102",oauth_token="js49aqtpm41dna4ocrsz1n6xfg2yfj1g",oauth_verifier="w87udk8q14bk37vunbdsoe8u0ezl7x7a",oauth_version="1.0"`
+`Authorization: OAuth oauth_consumer_key="YOUR-CONSUMER-KEY",oauth_nonce="icmouqpvyi9m5gzt",oauth_signature="QQlNjqd26UiMR1voqkfxdwpuK14%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098102",oauth_token="js49aqtpm41dna4ocrsz1n6xfg2yfj1g",oauth_verifier="bdsoe8u0eq14bk37vunzl7x7aw87udk8",oauth_version="1.0"`
 
-This will return a validated token and corresponding secret.
+This will return an access token and corresponding secret.
 
 `oauth_token=9jtjlsajmgzchhdtsqqnawo058611t7j&oauth_token_secret=hxy8yjyueo6uzs99zsvjjm32q9zcj57w`
