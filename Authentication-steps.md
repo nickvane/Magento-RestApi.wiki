@@ -3,7 +3,7 @@ The client simulates the oauth authentication by acting as a user by getting and
 For all the requests you need to use the 'adminhtml' cookie that is received from the first request.
 When step 3 is executed successfully the cookie gets updated with a new value that you need to use for the next steps. If you don't do this, then you don't get the correct page in step 4.
 
-### Step 1
+### Step 1 - Request Temporary Token
 We need to ask a temporary oauth token from Magento to initiate the authentication process. 
 
 `POST /oauth/initiate`
@@ -14,7 +14,7 @@ The request needs to contain an authorization header like
 Authorization: OAuth oauth_callback="http%3A%2F%2Flocalhost%3A8888",oauth_consumer_key="YOUR-CONSUMER-KEY",oauth_nonce="t02auly6elcuthly",oauth_signature="7FMe1UducbDUgCJWQY4Avv3g3f4%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1371098086",oauth_version="1.0"
 ````
 
-The oauth callback won't be used but we specify a value anyway (http://localhost:8888)
+The oauth callback won't be used but we specify a value anyway (http://localhost:8888). Note, "oob", for Out-Of-Band may also be used.
 
 The content from the response will contain a temporary oauth token and secret:
 
@@ -22,7 +22,7 @@ The content from the response will contain a temporary oauth token and secret:
 oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_token_secret=ugl1ywwbbk9btn1nnaamp2g4wesgyvpa&oauth_callback_confirmed=true
 ````
 
-### Step 2
+### Step 2 - Request User Authorization: Get Authorization Form
 
 With the temporary token we start the authentication process.
 Because we are authenticating as an administrator we need to go to the admin login page.
@@ -54,23 +54,26 @@ This will return a html page with a form to log in the admin user.
 </div>
 ````
 
-From that html page the url in the action attribute from the form is retrieved.
+Retrieve the url from the action attribute of the form in the html page response content.
 
-### Step 3
+### Step 3 - Request User Authorization: Post/Declare Authorization Acceptance
 
 We need to post the credentials from the admin user to the url from the previous step.
 
 `POST /index.php/myadmin/oauth_authorize/index/POST`
 
-In the content of the request are the form fields:
+In the content of the request are the form fields (spaces and line breaks added for clarity):
 
 ````
-form_key=Xz0zMbgeL2hZaGep&login%5busername%5d=Admin&login%5bpassword%5d=ZujIDGRTinyO05uEJ1Pg&oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g
+form_key=Xz0zMbgeL2hZaGep &
+login%5busername%5d=Admin &
+login%5bpassword%5d=ZujIDGRTinyO05uEJ1Pg &
+oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g
 ````
 
 The response will not contain any content, but in the headers it will contain a location header that has the url for the post feedback.
 
-### Step 4
+### Step 4 - Request User Authorization: Collect Authorization Token
 
 Get the feedback from the credentials post.
 
@@ -128,7 +131,7 @@ If the login did not succeed it will contain:
 
 In the code there's a check if the 'oauth_authorize_confirm' form does not exist or if the text 'Invalid User Name or Password' is found.
 
-### Step 5
+### Step 5 - Request Authorization Verifier Token
 
 The next step is to confirm the authorization of the application. 
 
@@ -140,7 +143,7 @@ this will return a response without content. In the response headers there's a l
 Location: http://localhost:8888?oauth_token=js49aqtpm41dna4ocrsz1n6xfg2yfj1g&oauth_verifier=bdsoe8u0eq14bk37vunzl7x7aw87udk8
 ````
 
-### Step 6
+### Step 6 - Request Access Token
 
 With the oauth verifier we can now request an access token.
 
